@@ -17,10 +17,10 @@ Drag the window to move it. Right-click it to reset the counter, toggle the pace
 ## Install
 
 1. Download the repository ZIP from the **Code** menu and extract it.
-2. Copy the `HKills` folder into `World of Warcraft/_forever_/Interface/AddOns/`.
+2. Copy the `HonorKills` folder into `World of Warcraft/_forever_/Interface/AddOns/`.
 3. Start or restart WoW Forever. Use `/honorkills show` to bring up the counter.
 
-Keep the `HKills` folder name so WoW can load existing character settings.
+If you are upgrading, remove the previous addon folder before installing this version. Per-character settings and the session counter start fresh.
 
 ## Commands
 

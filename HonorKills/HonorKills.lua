@@ -31,8 +31,8 @@ label:SetTextColor(1, 0.2, 0.3)
 
 local function restorePosition()
     frame:ClearAllPoints()
-    frame:SetPoint(hkills.point or "CENTER", UIParent, hkills.relativePoint or "CENTER",
-        hkills.xpos or 0, hkills.ypos or 0)
+    frame:SetPoint(HonorKillsDB.point or "CENTER", UIParent, HonorKillsDB.relativePoint or "CENTER",
+        HonorKillsDB.xpos or 0, HonorKillsDB.ypos or 0)
 end
 
 local function readLifetimeKills()
@@ -43,26 +43,26 @@ local function readLifetimeKills()
 end
 
 local function updateStats(total)
-    if not total or (hkills.startHKpos and total < hkills.startHKpos) then
+    if not total or (HonorKillsDB.startHKpos and total < HonorKillsDB.startHKpos) then
         label:SetText("HK stats\nunavailable")
         return
     end
 
-    hkills.startHKpos = hkills.startHKpos or total
-    local kills = total - hkills.startHKpos
+    HonorKillsDB.startHKpos = HonorKillsDB.startHKpos or total
+    local kills = total - HonorKillsDB.startHKpos
     if kills == 0 then
-        hkills.startTime = nil
-    elseif not hkills.startTime or hkills.startTime == 0 then
-        hkills.startTime = time()
+        HonorKillsDB.startTime = nil
+    elseif not HonorKillsDB.startTime or HonorKillsDB.startTime == 0 then
+        HonorKillsDB.startTime = time()
     end
 
     local message = ("HK since reset: %d"):format(kills)
-    if hkills.isShowHKS ~= 0 then
-        local elapsed = hkills.startTime and math.max(time() - hkills.startTime, 1) or 0
+    if HonorKillsDB.isShowHKS ~= 0 then
+        local elapsed = HonorKillsDB.startTime and math.max(time() - HonorKillsDB.startTime, 1) or 0
         local rate = elapsed > 0 and kills * 60 / elapsed or 0
         message = message .. ("\nHK per minute: %.2f\n(%d in %d min)"):format(rate, kills, math.floor(elapsed / 60))
     end
-    if hkills.isShowAllHK ~= 0 then
+    if HonorKillsDB.isShowAllHK ~= 0 then
         message = message .. ("\nLifetime HK: %d"):format(total)
     end
     label:SetText(message)
@@ -78,8 +78,8 @@ local function resetCounter()
         print("Honor Kills: HK stats are unavailable. Try again later.")
         return
     end
-    hkills.startHKpos = total
-    hkills.startTime = nil
+    HonorKillsDB.startHKpos = total
+    HonorKillsDB.startTime = nil
     updateStats(total)
     print("Honor Kills: Honorable kill counter reset.")
 end
@@ -90,11 +90,11 @@ local function about()
 end
 
 local function isOptionEnabled(key)
-    return hkills[key] ~= 0
+    return HonorKillsDB[key] ~= 0
 end
 
 local function toggleOption(key)
-    hkills[key] = isOptionEnabled(key) and 0 or 1
+    HonorKillsDB[key] = isOptionEnabled(key) and 0 or 1
     refresh()
 end
 
@@ -102,7 +102,7 @@ frame:SetScript("OnDragStart", frame.StartMoving)
 frame:SetScript("OnDragStop", function(self)
     self:StopMovingOrSizing()
     local point, _, relativePoint, x, y = self:GetPoint()
-    hkills.point, hkills.relativePoint, hkills.xpos, hkills.ypos = point, relativePoint, x, y
+    HonorKillsDB.point, HonorKillsDB.relativePoint, HonorKillsDB.xpos, HonorKillsDB.ypos = point, relativePoint, x, y
 end)
 
 frame:SetScript("OnMouseUp", function(self, button)
@@ -123,7 +123,7 @@ frame:RegisterEvent("ADDON_LOADED")
 frame:SetScript("OnEvent", function(self, event, arg1, arg2)
     if event == "ADDON_LOADED" then
         if arg1 == addonName then
-            hkills = hkills or {}
+            HonorKillsDB = HonorKillsDB or {}
             restorePosition()
             self:UnregisterEvent("ADDON_LOADED")
             self:RegisterEvent("PLAYER_ENTERING_WORLD")
@@ -140,7 +140,6 @@ frame:SetScript("OnEvent", function(self, event, arg1, arg2)
 end)
 
 SLASH_HONORKILLS1 = "/honorkills"
-SLASH_HONORKILLS2 = "/hkills"
 SlashCmdList.HONORKILLS = function(message)
     local command = message:match("^%s*(%S*)"):lower()
     if command == "show" then
@@ -149,7 +148,7 @@ SlashCmdList.HONORKILLS = function(message)
     elseif command == "rc" then
         resetCounter()
     elseif command == "resetposition" then
-        hkills.point, hkills.relativePoint, hkills.xpos, hkills.ypos = nil, nil, nil, nil
+        HonorKillsDB.point, HonorKillsDB.relativePoint, HonorKillsDB.xpos, HonorKillsDB.ypos = nil, nil, nil, nil
         restorePosition()
     elseif command == "?" then
         about()
