@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Honor Kills
+## IconTexture: Interface\AddOns\HKills\assets\Horde_32
+## Version: 1.0.0-forever
+## Author: Omega Nosorog <Linux PvP>
+## SavedVariablesPerCharacter: hkills
+## Notes: Tracks honorable kills, kills per minute, and lifetime honorable kills in WoW Forever.
+
+HonorKills.lua
